@@ -1,0 +1,43 @@
+#include <TFT_eSPI.h>
+
+TFT_eSPI tft;   // Display-Objekt
+
+void setup() {
+  // Optional: Seriell nur zur Kontrolle
+  Serial.begin(115200);
+  delay(200);
+
+  // Display initialisieren
+  tft.init();
+
+  // Rotation testen:
+  // 0 = Portrait
+  // 1 = Landscape
+  // 2 = Portrait invertiert
+  // 3 = Landscape invertiert
+  tft.setRotation(1);
+
+  // Hintergrund
+  tft.fillScreen(TFT_BLACK);
+
+  // Text
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.setTextSize(2);
+
+  tft.setCursor(20, 20);
+  tft.println("DISPLAY TEST");
+
+  tft.setTextSize(1);
+  tft.println("ESP32 + ST7796");
+  tft.println("320 x 480");
+
+  // Farbtests
+  tft.fillRect(20, 120, 120, 80, TFT_RED);
+  tft.fillRect(180, 120, 120, 80, TFT_GREEN);
+  tft.fillRect(20, 240, 120, 80, TFT_BLUE);
+  tft.fillRect(180, 240, 120, 80, TFT_YELLOW);
+}
+
+void loop() {
+  // nichts
+}
